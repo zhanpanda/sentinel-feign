@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848 # nacos地址
+    sentinel:
+      transport:
+        dashboard: localhost:9000 # sentinel后台地址
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: fc
+              uri: lb://feign-client
+              predicates:
+                - Path=/api/feign-client/**
+            - id: fp
+              uri: lb://feign-provider
+              predicates:
+                - Path=/api/feign-provider/**
+

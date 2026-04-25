@@ -11,6 +11,7 @@
     <modules>
         <module>feign-provider</module>
         <module>feign-client</module>
+        <module>gateway</module>
     </modules>
 
     <!-- 继承 SpringBoot 父工程 -->
