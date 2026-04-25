@@ -8,6 +8,10 @@ spring:
     sentinel:
       transport:
         dashboard: localhost:9000 # sentinel后台地址
+      # 开启 Sentinel 对 Gateway 的支持
+      filter:
+        enabled: true
+        order: -1
     gateway:
       server:
         webflux:
@@ -20,4 +24,3 @@ spring:
               uri: lb://feign-provider
               predicates:
                 - Path=/api/feign-provider/**
-
